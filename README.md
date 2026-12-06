@@ -105,6 +105,26 @@ store at `/data/system/users/0/settings_ssaid.xml`. Because it is a separate app
 the LineageOS Settings app, which keeps rebasing onto new LineageOS
 versions simple.
 
+## HelioSandbox
+
+HelioSandbox is HelioOS's own sandbox implementation, built into
+HelioParts on Android's managed profile platform feature. HelioParts
+acts as the profile owner of a dedicated managed profile named
+HelioSandbox: apps cloned into it run with separate data, accounts,
+and per-app Android IDs, and can be launched, added, and removed from
+the Sandbox screen in the Personalize hub, which also removes the
+whole profile on request.
+
+This is deliberately not the AxionOS/crDroid sandbox. Research (see the
+project research notes) shows that implementation is one codebase
+(AxSandbox, mirrored by crDroid) whose core is a pair of services
+inside system_server (`AxSandboxService`, `AppLockService`) plus the
+axion_sdk libraries, so adopting it would require forking
+frameworks/base. HelioOS keeps a pure LineageOS base, so its sandbox
+uses the platform's own isolation mechanism instead. Android allows
+only one managed profile per user; if another app already created
+one, the Sandbox screen explains this instead of failing silently.
+
 ## SELinux Policy
 
 HelioOS ships its own SELinux policy in `vendor/helio/sepolicy/`,
