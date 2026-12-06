@@ -24,7 +24,7 @@ HelioOS ships as a vendor layer (`vendor/helio`) that is merged into a LineageOS
 | `manifest/snippets/helio.xml` | HelioOS snippet: project additions and future fork replacements |
 | `manifest/helio.xml` | Local manifest shortcut that adds `vendor/helio` to a stock LineageOS tree |
 | `manifest/examples/` | Per-device local manifest examples and a generic template |
-| `vendor/helio/config/` | Build, version, package, GMS variant, and OTA configuration |
+| `vendor/helio/config/` | Build, version, package, and OTA configuration |
 | `vendor/helio/build/` | In-tree build front-end (`helio` envsetup function) |
 | `vendor/helio/prebuilt/` | Files copied verbatim into builds (addon.d backup script) |
 | `vendor/helio/overlay/` | Framework resource overlays and the RRO accent overlay |
@@ -84,7 +84,7 @@ configuration never collides with upstream LineageOS vendor updates.
 ## Building
 
 ```bash
-bash scripts/build.sh <device> [vanilla|gapps]
+bash scripts/build.sh <device>
 ```
 
 Inside a synced tree, the build front-end provides the same flow:
@@ -92,13 +92,14 @@ Inside a synced tree, the build front-end provides the same flow:
 ```bash
 source build/envsetup.sh
 source vendor/helio/build/envsetup.sh
-helio <device> userdebug vanilla
+helio <device> userdebug
 ```
 
-Build type defaults to `UNOFFICIAL` and the GMS variant to `vanilla`. Both
-are make variables (`HELIO_BUILD_TYPE`, `HELIO_GMS_VARIANT`) that a device
-product file or the environment may override; both are stamped into the
-build properties and the version display string.
+Build type defaults to `UNOFFICIAL` and is a make variable
+(`HELIO_BUILD_TYPE`) that a device product file or the environment may
+override; it is stamped into the build properties and the version display
+string. All HelioOS builds are vanilla: no Google apps or Google services
+are included, and there is no GMS variant.
 
 Or manually, from the root of the source tree:
 
