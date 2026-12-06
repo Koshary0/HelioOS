@@ -126,6 +126,82 @@ Axion's merges of the lineage-23.2 branch.
 HelioOS's own managed-profile sandbox (HelioSandbox) was removed when
 this port was adopted, so the ROM ships exactly one sandbox.
 
+## AxionParts and QuickLook
+
+The Essentials and Performance screens from AxionOS are adopted
+as-is: **AxionParts** (`com.android.axion.axionparts`) and the
+**AxQuickLook** service sync from AxionAOSP at `lineage-23.2` and are
+gated by `TARGET_HELIO_EXCLUDE_AXIONPARTS`. They build on the
+axion_sdk libraries and the Axion frameworks/base fork that HelioOS
+already syncs, and they keep their own Settings entry next to
+HelioParts' Personalize hub, which remains the home of the
+HelioOS-specific features (Device IDs, Sandbox and Dolby links,
+version info).
+
+What this brings: QuickLook, GameSpace (also in the product package
+list), App Spoofing, Ignore Window Secure, No storage restrict,
+App optimisation (dexopt), Background Manager, Kernel Manager, and
+RAM Plus. Kernel Manager and RAM Plus only take effect on devices
+whose kernel and zram configuration support them.
+
+Two AxionParts entries need a note: TrickyStore and Play Integrity
+Fix are management screens for external components. HelioOS ships
+the screens with AxionParts, unchanged, but ships no keybox and no
+integrity module; those remain the device owner's own addition.
+
+## Adopted From Other ROMs
+
+HelioOS is continuously studied against other ROM projects (research
+notes are kept with the project). Adopted so far, all from sources
+already trusted by this tree:
+
+- **AxThemePicker, AxWallpaperEffects, AxDiagnostics, GameSpace**
+  (AxionAOSP, `lineage-23.2`): the hub's Themes entry opens
+  AxThemePicker and its Diagnostics entry opens AxDiagnostics.
+- **Performance configuration** in the style shared by LineageOS,
+  Evolution X, and DerpFest: `Settings` and HelioParts join the
+  dexpreopt speed-apps list, and the default dexpreopt compiler
+  filter is pinned to `speed-profile`. There are no scrolling or
+  fling "tweak" properties; every studied ROM gets its smoothness
+  from dexpreopt and compiler filters, and so does HelioOS.
+- **Package removal by Soong `overrides`**: the mechanism DerpFest
+  and PixelOS use (no studied ROM uses a package-removal list).
+  `HelioRemovePackages` evicts AudioFX whenever Dolby is included,
+  the same replacement PixelOS's Dolby performs.
+- **Per-feature opt-out gates** in the crDroid style:
+  `TARGET_HELIO_EXCLUDE_DOLBY`, `TARGET_HELIO_EXCLUDE_BCR`, and
+  `TARGET_HELIO_EXCLUDE_SANDBOX` let a device tree drop a feature
+  cleanly at build time.
+
+## Design Principle
+
+HelioOS does not design its own UI or UX. The look and feel is the
+stock experience, exactly as in any other ROM: LineageOS/AOSP
+defaults plus the adopted apps as they ship upstream. This project
+only adds and modifies apps, features, and settings.
+
+## Look and Theming
+
+HelioOS does not fork the Settings app. The settings experience is the
+stock Android 16 design that ships with LineageOS 23.2: grouped,
+rounded category cards on the homepage, with the Personalize entry
+injected by HelioParts as a regular homepage entry.
+
+Theming is Material You dynamic color, driven by the wallpaper:
+
+- No HelioOS overlay overrides the system accent or background colors
+  anymore. Earlier static accent overlays were removed on purpose so
+  nothing fights the dynamic palette.
+- The default wallpaper is the HelioOS orbit artwork, so a fresh
+  install derives a purple/blue dynamic palette from it and still
+  looks branded out of the box.
+- Changing the wallpaper re-derives the whole system palette,
+  including the Settings background tint and HelioParts, which uses
+  the device-default settings theme and follows dynamic color like
+  the rest of the system.
+- Users who prefer a fixed color can pick a preset in Wallpaper &
+  style; dynamic color then follows that choice instead.
+
 ## SELinux Policy
 
 HelioOS ships its own SELinux policy in `vendor/helio/sepolicy/`,
