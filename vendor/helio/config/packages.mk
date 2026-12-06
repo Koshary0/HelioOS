@@ -1,3 +1,5 @@
 PRODUCT_PACKAGES += \
     BCR \
-    HelioParts
+    HelioParts \
+    AxSandbox \
+    AppLocker

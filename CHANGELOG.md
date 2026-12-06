@@ -8,6 +8,8 @@
 - Manifest restructured to `default.xml` plus `snippets/helio.xml`.
 - Added `common_full_phone.mk` entry point.
 - Builds are permanently vanilla: the GMS variant option and `gms.mk` were removed.
+- Adopted the AxionOS Sandbox as-is at the owner's direction: the manifest now syncs AxionAOSP's AxSandbox, AppLocker, and axion_sdk, and replaces frameworks/base with AxionAOSP's LineageOS 23.2 framework fork, which hosts the sandbox services in system_server. The hub's Sandbox entry opens the Axion app.
+- Removed HelioSandbox, the managed-profile sandbox built into HelioParts, superseded by the AxionOS port; HelioParts' permission allowlist is trimmed back to the Device IDs requirements.
 - Theming is now Material You dynamic color: removed the static HelioAccentOverlay RRO and the framework accent/background overrides so the system palette (including the Settings background) is derived from the wallpaper. The default orbit wallpaper yields the purple/blue brand palette on first boot.
 - Added HelioSandbox: HelioOS's own managed-profile sandbox inside HelioParts (profile-owner provisioning, app cloning, launch, removal, and full profile removal), with its privileged-permission allowlist. Researched against the AxionOS/crDroid implementation, which requires frameworks/base forks and is therefore not used.
 - Added Dolby Atmos through the hardware/dolby tree (LunarisDolby app, DAX3 libraries, DMS HAL service, Dolby Codec2 decoders), inherited from the HelioOS product config and linked from the Personalize hub. Device-side audio configuration steps are documented in the README.

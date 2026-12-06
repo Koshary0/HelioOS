@@ -3,4 +3,9 @@
     <remote name="helio-github" fetch="https://github.com/" />
     <project path="vendor/helio" name="Koshary0/HelioOS" remote="helio-github" revision="main" />
     <project path="hardware/dolby" name="Ghosuto/hardware_dolby" remote="helio-github" revision="16" />
+    <remove-project path="frameworks/base" />
+    <project path="frameworks/base" name="AxionAOSP/android_frameworks_base" remote="helio-github" revision="lineage-23.2" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
+    <project path="axion_sdk" name="AxionAOSP/android_axion_sdk" remote="helio-github" revision="lineage-23.2" />
+    <project path="packages/apps/AxSandbox" name="AxionAOSP/android_packages_apps_AxSandbox" remote="helio-github" revision="lineage-23.2" groups="pdk-fs,sysui-studio" />
+    <project path="packages/apps/AppLocker" name="AxionAOSP/android_packages_apps_AppLocker" remote="helio-github" revision="lineage-23.2" groups="pdk-fs" />
 </manifest>

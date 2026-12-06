@@ -3,11 +3,5 @@
     <privapp-permissions package="org.helioos.parts">
         <permission name="android.permission.WRITE_SECURE_SETTINGS" />
         <permission name="android.permission.REBOOT" />
-        <permission name="android.permission.MANAGE_USERS" />
-        <permission name="android.permission.CREATE_USERS" />
-        <permission name="android.permission.INTERACT_ACROSS_USERS_FULL" />
-        <permission name="android.permission.INSTALL_PACKAGES" />
-        <permission name="android.permission.DELETE_PACKAGES" />
-        <permission name="android.permission.QUERY_ALL_PACKAGES" />
     </privapp-permissions>
 </permissions>

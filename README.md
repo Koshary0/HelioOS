@@ -105,47 +105,26 @@ store at `/data/system/users/0/settings_ssaid.xml`. Because it is a separate app
 the LineageOS Settings app, which keeps rebasing onto new LineageOS
 versions simple.
 
-## HelioSandbox
+## Sandbox (AxionOS, as-is)
 
-HelioSandbox is HelioOS's own sandbox implementation, built into
-HelioParts on Android's managed profile platform feature. HelioParts
-acts as the profile owner of a dedicated managed profile named
-HelioSandbox: apps cloned into it run with separate data, accounts,
-and per-app Android IDs, and can be launched, added, and removed from
-the Sandbox screen in the Personalize hub, which also removes the
-whole profile on request.
+At the project owner's direction, HelioOS ships the AxionOS Sandbox
+**unchanged**: the AxSandbox app (`com.android.axion.sandbox`), the
+AppLocker app, and the axion_sdk libraries are synced from AxionAOSP
+at their `lineage-23.2` branches, and the Personalize hub links to the
+app as-is.
 
-This is deliberately not the AxionOS/crDroid sandbox. Research (see the
-project research notes) shows that implementation is one codebase
-(AxSandbox, mirrored by crDroid) whose core is a pair of services
-inside system_server (`AxSandboxService`, `AppLockService`) plus the
-axion_sdk libraries, so adopting it would require forking
-frameworks/base. HelioOS keeps a pure LineageOS base, so its sandbox
-uses the platform's own isolation mechanism instead. Android allows
-only one managed profile per user; if another app already created
-one, the Sandbox screen explains this instead of failing silently.
+This has one structural consequence, which is deliberate and
+documented here: the sandbox's core services run inside
+system_server, so the manifest replaces `frameworks/base` with
+AxionAOSP's fork of the LineageOS 23.2 frameworks/base (the same way
+AxionOS's own manifest does it, and the same implementation crDroid
+ships). HelioOS therefore tracks Axion's framework fork, including
+its other framework-level changes, instead of the stock LineageOS
+frameworks/base. LineageOS framework updates reach HelioOS through
+Axion's merges of the lineage-23.2 branch.
 
-## Look and Theming
-
-HelioOS does not fork the Settings app. The settings experience is the
-stock Android 16 design that ships with LineageOS 23.2: grouped,
-rounded category cards on the homepage, with the Personalize entry
-injected by HelioParts as a regular homepage entry.
-
-Theming is Material You dynamic color, driven by the wallpaper:
-
-- No HelioOS overlay overrides the system accent or background colors
-  anymore. Earlier static accent overlays were removed on purpose so
-  nothing fights the dynamic palette.
-- The default wallpaper is the HelioOS orbit artwork, so a fresh
-  install derives a purple/blue dynamic palette from it and still
-  looks branded out of the box.
-- Changing the wallpaper re-derives the whole system palette,
-  including the Settings background tint and HelioParts, which uses
-  the device-default settings theme and follows dynamic color like
-  the rest of the system.
-- Users who prefer a fixed color can pick a preset in Wallpaper &
-  style; dynamic color then follows that choice instead.
+HelioOS's own managed-profile sandbox (HelioSandbox) was removed when
+this port was adopted, so the ROM ships exactly one sandbox.
 
 ## SELinux Policy
 

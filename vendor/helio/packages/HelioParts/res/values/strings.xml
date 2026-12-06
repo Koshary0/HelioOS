@@ -74,24 +74,5 @@
     <string name="project_title">HelioOS on GitHub</string>
     <string name="project_summary">Source code, devices and releases</string>
     <string name="sandbox_entry_title">Sandbox</string>
-    <string name="sandbox_entry_summary">Run isolated copies of apps in a separate profile, with their own data</string>
-    <string name="sandbox_title">HelioSandbox</string>
-    <string name="sandbox_intro">HelioSandbox runs cloned apps inside a managed profile created and owned by HelioOS. Sandboxed apps get their own data, accounts, and Android ID, fully separate from the main profile.</string>
-    <string name="sandbox_create">Create sandbox</string>
-    <string name="sandbox_created">Sandbox created</string>
-    <string name="sandbox_unavailable">Sandbox provisioning is not available on this device</string>
-    <string name="sandbox_foreign_profile">A managed profile already exists on this device. Android allows only one managed profile per user, so HelioSandbox cannot be created until it is removed.</string>
-    <string name="sandbox_in_title">In the sandbox</string>
-    <string name="sandbox_add_title">Add apps</string>
-    <string name="sandbox_empty">No apps yet. Add one from the list below.</string>
-    <string name="sandbox_add">Add</string>
-    <string name="sandbox_launch">Launch</string>
-    <string name="sandbox_remove_app">Remove</string>
-    <string name="sandbox_app_added">App added to the sandbox</string>
-    <string name="sandbox_add_failed">Could not add this app to the sandbox</string>
-    <string name="sandbox_app_removed">App removed from the sandbox</string>
-    <string name="sandbox_no_launcher">This app has no launchable screen</string>
-    <string name="sandbox_remove">Remove sandbox</string>
-    <string name="sandbox_remove_confirm">The sandbox profile and all of its app data will be deleted. This cannot be undone.</string>
-    <string name="sandbox_removed">Sandbox removed</string>
+    <string name="sandbox_entry_summary">Sandboxed apps, notifications and vault, by AxionOS</string>
 </resources>
