@@ -285,6 +285,40 @@ not belong in an AxionOS project: HelioParts with the Device IDs
 feature, BCR call recording, the Dolby configuration, OTA data, the
 device roster, and the build and release scripts.
 
+## Live UI Preview Without a Full Build
+
+The parts of HelioOS whose interface anyone ever sees live in apps,
+so the interface can be exercised live without building or flashing
+the whole ROM:
+
+- **App-level builds.** After a source sync, build only the UI apps
+  and install them on a running device or emulator:
+
+  ```bash
+  bash scripts/preview.sh lineage_rosemary-userdebug
+  ```
+
+  This builds HelioParts, AxionParts, and AxQuickLook in minutes
+  instead of hours. On an emulator image you control, the APKs can
+  also be pushed into the system image for full privileged behavior.
+  On a phone already running AxionOS, AxionParts cannot be replaced
+  in place (signature mismatch with the installed copy), but new
+  packages such as HelioParts install normally for a UI walkthrough;
+  privileged actions stay inactive there.
+- **Waydroid (PC).** Waydroid runs a real Android userspace
+  (LineageOS-based) in a Linux container and boots in seconds;
+  `waydroid app install <apk>` runs the built apps live on the
+  desktop. The Android version differs from HelioOS, so it previews
+  app interfaces, not the Android 16 system UI.
+- **DSU (device).** Once a GSI build exists, Dynamic System Updates
+  boots it as a temporary guest system on the device itself: the
+  full HelioOS interface runs live, and a reboot returns to the
+  installed system untouched. DSU Sideloader provides a guided flow.
+
+System-level surfaces (SystemUI, the framework) are not apps and
+cannot be previewed this way; they need a GSI boot via DSU or a
+flashed build.
+
 ## Building
 
 ```bash
