@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory android:title="@string/category_about">
+        <Preference
+            android:key="version"
+            android:title="@string/version_title"
+            android:selectable="false" />
+        <Preference
+            android:key="device"
+            android:title="@string/device_title"
+            android:selectable="false" />
+        <Preference
+            android:key="build_type"
+            android:title="@string/build_type_title"
+            android:selectable="false" />
+        <Preference
+            android:key="android_version"
+            android:title="@string/android_title"
+            android:selectable="false" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/category_features">
+        <Preference
+            android:key="call_recording"
+            android:title="@string/call_recording_title"
+            android:summary="@string/call_recording_summary">
+            <intent
+                android:action="android.intent.action.MAIN"
+                android:targetPackage="com.chiller3.bcr" />
+        </Preference>
+        <Preference
+            android:key="updates"
+            android:title="@string/updates_title"
+            android:summary="@string/updates_summary">
+            <intent
+                android:action="android.intent.action.MAIN"
+                android:targetPackage="org.lineageos.updater" />
+        </Preference>
+        <Preference
+            android:key="wallpaper"
+            android:title="@string/wallpaper_title"
+            android:summary="@string/wallpaper_summary">
+            <intent android:action="android.intent.action.SET_WALLPAPER" />
+        </Preference>
+        <Preference
+            android:key="project"
+            android:title="@string/project_title"
+            android:summary="@string/project_summary">
+            <intent
+                android:action="android.intent.action.VIEW"
+                android:data="https://github.com/Koshary0/HelioOS" />
+        </Preference>
+    </PreferenceCategory>
+</PreferenceScreen>

@@ -26,7 +26,8 @@ HelioOS ships as a vendor layer (`vendor/helio`) that is merged into a LineageOS
 | `manifest/examples/` | Per-device local manifest examples and a generic template |
 | `vendor/helio/config/` | Build, version, package, and OTA configuration |
 | `vendor/helio/build/` | In-tree build front-end (`helio` envsetup function) |
-| `vendor/helio/prebuilt/` | Files copied verbatim into builds (addon.d backup script) |
+| `vendor/helio/prebuilt/` | Files copied verbatim into builds (addon.d backup script, bundled apps) |
+| `vendor/helio/packages/` | HelioOS app sources (HelioParts, the Personalize settings hub) |
 | `vendor/helio/overlay/` | Framework resource overlays and the RRO accent overlay |
 | `vendor/helio/bootanimation/` | Default boot animation (1080x2400, replaceable per device resolution) |
 | `vendor/helio/branding/` | Project logo in color, white, and black variants |
@@ -72,6 +73,18 @@ The branch passed to `repo init` must match the branch of every device tree used
 1. Copy `manifest/examples/TEMPLATE.xml` to `.repo/local_manifests/<device>.xml` and replace the `VENDOR`, `DEVICE`, `PLATFORM`, and `ORG` placeholders with the values of the device trees, or use a ready-made example from `manifest/examples/` when one exists.
 2. Copy `products/templates/helio_device.mk.template` into the device tree as `helio_<device>.mk`, replace the placeholder values, and register it in the device tree `AndroidProducts.mk` as shown in `products/examples/`.
 3. Build the device with `bash scripts/build.sh <device>`.
+
+## Personalize Hub
+
+HelioParts (`vendor/helio/packages/HelioParts`) is a small privileged app
+that adds a top-level **Personalize** entry to the Settings homepage,
+using the same Settings homepage injection mechanism as LineageParts.
+It collects the HelioOS-only surface in one place: HelioOS version,
+device and build type read live from the `ro.helio.*` properties, call
+recording (BCR), system updates (Updater), wallpaper and accents, and
+the project page. Because it is a separate app, HelioOS does not fork
+the LineageOS Settings app, which keeps rebasing onto new LineageOS
+versions simple.
 
 ## Call Recording
 

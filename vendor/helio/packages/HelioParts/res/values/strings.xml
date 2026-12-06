@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Personalize</string>
+    <string name="app_summary">HelioOS features and extras</string>
+    <string name="category_about">HelioOS</string>
+    <string name="category_features">Features</string>
+    <string name="version_title">Version</string>
+    <string name="device_title">Device</string>
+    <string name="build_type_title">Build type</string>
+    <string name="android_title">Android version</string>
+    <string name="call_recording_title">Call recording</string>
+    <string name="call_recording_summary">Automatic, silent recording with BCR</string>
+    <string name="updates_title">System updates</string>
+    <string name="updates_summary">Download and install HelioOS updates</string>
+    <string name="wallpaper_title">Wallpaper and accents</string>
+    <string name="wallpaper_summary">HelioOS wallpaper and accent colors</string>
+    <string name="project_title">HelioOS on GitHub</string>
+    <string name="project_summary">Source code, devices and releases</string>
+</resources>
