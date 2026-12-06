@@ -1,16 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-    <project path="vendor/helio" name="Koshary0/HelioOS" remote="helio" revision="main" />
-    <project path="hardware/dolby" name="Ghosuto/hardware_dolby" remote="github" revision="16" />
-    <remove-project path="frameworks/base" />
-    <project path="frameworks/base" name="AxionAOSP/android_frameworks_base" remote="github" revision="lineage-23.2" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
-    <project path="axion_sdk" name="AxionAOSP/android_axion_sdk" remote="github" revision="lineage-23.2" />
-    <project path="packages/apps/AxSandbox" name="AxionAOSP/android_packages_apps_AxSandbox" remote="github" revision="lineage-23.2" groups="pdk-fs,sysui-studio" />
-    <project path="packages/apps/AxThemePicker" name="AxionAOSP/android_packages_apps_AxThemePicker" remote="github" revision="lineage-23.2" />
-    <project path="packages/apps/AxWallpaperEffects" name="AxionAOSP/android_packages_apps_AxWallpaperEffects" remote="github" revision="lineage-23.2" />
-    <project path="packages/apps/AxDiagnostics" name="AxionAOSP/android_packages_apps_AxDiagnostics" remote="github" revision="lineage-23.2" />
-    <project path="packages/apps/GameSpace" name="AxionAOSP/android_packages_apps_GameSpace" remote="github" revision="lineage-23.2" />
-    <project path="packages/apps/AxionParts" name="AxionAOSP/android_packages_apps_AxionParts" remote="github" revision="lineage-23.2" />
-    <project path="packages/services/AxQuickLook" name="AxionAOSP/android_packages_services_AxQuickLook" remote="github" revision="lineage-23.2" />
-    <project path="packages/apps/AppLocker" name="AxionAOSP/android_packages_apps_AppLocker" remote="github" revision="lineage-23.2" groups="pdk-fs" />
+  <project path="vendor/helio" name="HelioOS" remote="helio" revision="main" />
+  <project path="hardware/dolby" name="Ghosuto/hardware_dolby" remote="github" revision="16" />
 </manifest>

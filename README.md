@@ -1,17 +1,17 @@
 # HelioOS
 
-HelioOS is a custom Android distribution based on Android 16 and LineageOS 23.2. It is a device-agnostic project: any device with a LineageOS-compatible device tree, kernel source, and vendor blobs can be built with it.
+HelioOS is a custom Android distribution based on Android 16. It is a fork of AxionOS (itself based on LineageOS 23.2): the AxionOS source is forked, modified directly, and extended with HelioOS features. It is a device-agnostic project: any device with a compatible device tree, kernel source, and vendor blobs can be built with it.
 
 > HelioOS is a working name and may change before the first stable release.
 
 ## Overview
 
-HelioOS ships as a vendor layer (`vendor/helio`) that is merged into a LineageOS source tree at build time. The layer provides the project identity, branding, accent overlays, build properties, and OTA update configuration, while the Android platform itself comes from LineageOS.
+HelioOS is built from its own forks of the AxionOS source tree. The manifest lives in `Koshary0/android` (a fork of `AxionAOSP/android`): the projects HelioOS modifies directly point at HelioOS forks, everything else tracks AxionOS upstream, and the HelioOS additions (this repository, checked out at `vendor/helio`) are added by the manifest's `snippets/helio.xml`. Feature work happens in the forked source itself, not in an overlay layer.
 
 | Item | Value |
 |---|---|
 | Android version | 16 |
-| Base | LineageOS 23.2 |
+| Base | AxionOS (LineageOS 23.2), forked |
 | Vendor path | `vendor/helio` |
 | Build properties | `ro.helio.*` |
 | Accent palette | Violet `#7C3AED` to blue `#2563EB` on black |
@@ -61,13 +61,11 @@ Or perform the same steps manually:
 ```bash
 mkdir -p ~/android/helio
 cd ~/android/helio
-repo init -u https://github.com/LineageOS/android.git -b lineage-23.2 --git-lfs
-mkdir -p .repo/local_manifests
-cp manifest/helio.xml .repo/local_manifests/helio.xml
+repo init -u https://github.com/Koshary0/android.git -b lineage-23.2 --git-lfs
 repo sync -c -j$(nproc --all)
 ```
 
-The branch passed to `repo init` must match the branch of every device tree used in the build. When moving to a newer LineageOS branch, update the branch and every `revision` value in the manifest examples in the same change.
+The branch passed to `repo init` must match the branch of every device tree used in the build. No local manifest is needed: the HelioOS manifest fork already carries the HelioOS snippet.
 
 ## Adding a Device
 
@@ -128,9 +126,10 @@ this port was adopted, so the ROM ships exactly one sandbox.
 
 ## AxionParts and QuickLook
 
-The Essentials and Performance screens from AxionOS are adopted
-as-is: **AxionParts** (`com.android.axion.axionparts`) and the
-**AxQuickLook** service sync from AxionAOSP at `lineage-23.2` and are
+The Essentials and Performance screens from AxionOS come with the
+base: **AxionParts** (`com.android.axion.axionparts`) syncs from the
+HelioOS fork of AxionParts, so it can be modified directly, and the
+**AxQuickLook** service syncs from AxionAOSP. Both are
 gated by `TARGET_HELIO_EXCLUDE_AXIONPARTS`. They build on the
 axion_sdk libraries and the Axion frameworks/base fork that HelioOS
 already syncs, and they keep their own Settings entry next to
@@ -261,13 +260,30 @@ Dialer behavior). Two silent recording paths are provided:
   permission and stores recordings locally. Call recording laws differ by
   country; the user of the device is responsible for complying with them.
 
-## Design Decision: Vendor Path
+## Base: An AxionOS Fork
 
-HelioOS intentionally uses its own vendor path, `vendor/helio`, instead of
-checking the vendor tree out at `vendor/lineage` as several LineageOS-based
-projects do. Device bring-up therefore uses the product template in
-`products/templates/` (one inherit line), and in exchange the project's
-configuration never collides with upstream LineageOS vendor updates.
+HelioOS is a fork of AxionOS, not a vendor layer over a stock tree.
+The fork set is deliberately small and grows only when a project
+needs direct modification:
+
+| Fork (Koshary0) | Upstream (AxionAOSP) | Role |
+|---|---|---|
+| `android` | `android` | Manifest: repoints the forks below and adds the HelioOS snippet |
+| `android_vendor_lineage` | `android_vendor_lineage` | ROM vendor configuration; includes `vendor/helio/config/common.mk` |
+| `android_frameworks_base` | `android_frameworks_base` | Framework features |
+| `android_packages_apps_AxionParts` | `android_packages_apps_AxionParts` | Essentials and Performance screens |
+| `android_device_axion_common` | `android_device_axion_common` | Common device configuration |
+| `android_axion_sdk` | `android_axion_sdk` | Axion SDK libraries |
+
+Every other project tracks AxionOS upstream unchanged. Keeping the
+fork set small keeps upstream merges cheap: AxionOS and LineageOS
+updates flow in through the unmodified projects, and only the forks
+above need a merge when their upstream moves.
+
+This repository (`vendor/helio`) holds the HelioOS additions that do
+not belong in an AxionOS project: HelioParts with the Device IDs
+feature, BCR call recording, the Dolby configuration, OTA data, the
+device roster, and the build and release scripts.
 
 ## Building
 

@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<manifest>
-    <remote name="aosp" fetch="https://android.googlesource.com" />
-    <remote name="github" fetch="https://github.com" />
-    <remote name="helio" fetch="https://github.com" />
-    <default remote="github" revision="lineage-23.2" sync-j="4" />
-    <include name="snippets/helio.xml" />
-</manifest>
