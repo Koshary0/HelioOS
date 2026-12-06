@@ -20,16 +20,23 @@ HelioOS ships as a vendor layer (`vendor/helio`) that is merged into a LineageOS
 
 | Path | Contents |
 |---|---|
-| `manifest/helio.xml` | Local manifest that adds `vendor/helio` to a LineageOS tree |
+| `manifest/default.xml` | Project manifest entry point (remotes and snippet includes) |
+| `manifest/snippets/helio.xml` | HelioOS snippet: project additions and future fork replacements |
+| `manifest/helio.xml` | Local manifest shortcut that adds `vendor/helio` to a stock LineageOS tree |
 | `manifest/examples/` | Per-device local manifest examples and a generic template |
-| `vendor/helio/config/` | Build, version, package, and OTA configuration |
+| `vendor/helio/config/` | Build, version, package, GMS variant, and OTA configuration |
+| `vendor/helio/build/` | In-tree build front-end (`helio` envsetup function) |
+| `vendor/helio/prebuilt/` | Files copied verbatim into builds (addon.d backup script) |
 | `vendor/helio/overlay/` | Framework resource overlays and the RRO accent overlay |
 | `vendor/helio/bootanimation/` | Default boot animation (1080x2400, replaceable per device resolution) |
 | `vendor/helio/branding/` | Project logo in color, white, and black variants |
 | `products/templates/` | Generic product makefile template for new devices |
 | `products/examples/` | Complete worked product example (rosemary) |
 | `scripts/` | Environment setup, sync, build, signing key, and OTA tooling |
-| `ota/examples/` | Example OTA metadata in LineageOS Updater format |
+| `ota/` | Per-device OTA metadata (`<codename>.json`), served to the Updater |
+| `ota/examples/` | Example OTA metadata and per-device changelog files |
+| `devices.json` | Machine-readable roster of officially supported devices |
+| `DEVICES.md` | Human-readable roster of officially supported devices |
 
 ## Requirements
 
@@ -66,11 +73,32 @@ The branch passed to `repo init` must match the branch of every device tree used
 2. Copy `products/templates/helio_device.mk.template` into the device tree as `helio_<device>.mk`, replace the placeholder values, and register it in the device tree `AndroidProducts.mk` as shown in `products/examples/`.
 3. Build the device with `bash scripts/build.sh <device>`.
 
+## Design Decision: Vendor Path
+
+HelioOS intentionally uses its own vendor path, `vendor/helio`, instead of
+checking the vendor tree out at `vendor/lineage` as several LineageOS-based
+projects do. Device bring-up therefore uses the product template in
+`products/templates/` (one inherit line), and in exchange the project's
+configuration never collides with upstream LineageOS vendor updates.
+
 ## Building
 
 ```bash
-bash scripts/build.sh <device>
+bash scripts/build.sh <device> [vanilla|gapps]
 ```
+
+Inside a synced tree, the build front-end provides the same flow:
+
+```bash
+source build/envsetup.sh
+source vendor/helio/build/envsetup.sh
+helio <device> userdebug vanilla
+```
+
+Build type defaults to `UNOFFICIAL` and the GMS variant to `vanilla`. Both
+are make variables (`HELIO_BUILD_TYPE`, `HELIO_GMS_VARIANT`) that a device
+product file or the environment may override; both are stamped into the
+build properties and the version display string.
 
 Or manually, from the root of the source tree:
 
@@ -88,17 +116,37 @@ The flashable ZIP is produced in `out/target/product/<device>/`.
 bash scripts/generate-keys.sh ~/android/helio
 ```
 
-Keys are generated in `~/.android-certs/helio/` and must never be committed to this repository. For official releases, set `PRODUCT_DEFAULT_DEV_CERTIFICATE` to the generated `releasekey`.
+Keys are generated in `vendor/helio-priv/keys/` inside the source tree.
+That directory is git-ignored and its contents must never be committed.
+The key set is `releasekey`, `platform`, `shared`, `media`,
+`networkstack`, `verity`, `otakey`, `testkey`, `sdk_sandbox`,
+`bluetooth`, and `nfc`. Verify a key directory at any time:
+
+```bash
+python3 scripts/check_keys.py vendor/helio-priv/keys
+```
+
+For official releases, set `PRODUCT_DEFAULT_DEV_CERTIFICATE` to the
+generated `releasekey`.
 
 ## OTA Updates
 
-After building a ZIP for a device:
+After building a ZIP for a device, assemble the release metadata:
 
 ```bash
-python3 scripts/ota.py out/target/product/<device>/<file>.zip <device>
+python3 scripts/release.py out/target/product/<device>/<file>.zip <device> --maintainer "<name>" --oem "<oem>" --device-name "<device name>"
 ```
 
-This creates or updates `ota/<device>.json` in LineageOS Updater format. Upload the ZIP to the download location matching the `url` value in the generated file. The updater endpoint exposed to builds is configured through `ro.helio.updater.url` in `vendor/helio/config/ota.mk`.
+This updates `ota/<device>.json` in LineageOS Updater format (extended
+with maintainer, OEM, device name, and build type fields) and creates a
+changelog stub when none exists. Per-device changelogs follow the
+`ota/examples/changelog_<device>.txt` format. Upload the ZIP to the
+download location matching the `url` value in the generated file. The
+updater endpoint exposed to builds is configured through
+`ro.helio.updater.url` in `vendor/helio/config/ota.mk`, which resolves to
+`ota/<codename>.json` in this repository. A device becomes official when
+its entry is added to `devices.json` and `DEVICES.md` together with its
+OTA metadata.
 
 ## Contributing
 

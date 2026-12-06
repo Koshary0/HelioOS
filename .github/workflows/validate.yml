@@ -29,7 +29,7 @@ jobs:
               except Exception as error:
                   print(path, error)
                   failed = True
-          archive = zipfile.ZipFile("vendor/helio/bootanimation/bootanimation.zip")
+          archive = zipfile.ZipFile("vendor/helio/bootanimation/1080/bootanimation.zip")
           names = archive.namelist()
           if "desc.txt" not in names:
               print("desc.txt missing from bootanimation.zip")
@@ -37,6 +37,27 @@ jobs:
           for info in archive.infolist():
               if info.compress_type != zipfile.ZIP_STORED:
                   print("entry not stored:", info.filename)
+                  failed = True
+          try:
+              with open("devices.json") as handle:
+                  roster = json.load(handle)
+              if not isinstance(roster.get("devices"), list):
+                  print("devices.json: missing devices list")
+                  failed = True
+          except Exception as error:
+              print("devices.json", error)
+              failed = True
+          for path in glob.glob("ota/*.json"):
+              try:
+                  with open(path) as handle:
+                      payload = json.load(handle)
+                  for entry in payload.get("response", []):
+                      for field in ("datetime", "filename", "id", "size", "url", "version"):
+                          if field not in entry:
+                              print(path, "missing field", field)
+                              failed = True
+              except Exception as error:
+                  print(path, error)
                   failed = True
           sys.exit(1 if failed else 0)
           PYEOF

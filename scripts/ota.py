@@ -11,6 +11,9 @@ def main():
     parser.add_argument("device")
     parser.add_argument("--version", default="1.0")
     parser.add_argument("--romtype", default="UNOFFICIAL")
+    parser.add_argument("--maintainer", default="")
+    parser.add_argument("--oem", default="")
+    parser.add_argument("--device-name", default="")
     parser.add_argument("--url-base", default="https://github.com/Koshary0/HelioOS/releases/download/v1.0/")
     parser.add_argument("--output", default=None)
     args = parser.parse_args()
@@ -23,6 +26,10 @@ def main():
             digest.update(chunk)
     filename = os.path.basename(args.zip_path)
     entry = {
+        "maintainer": args.maintainer,
+        "oem": args.oem,
+        "device": args.device_name or args.device,
+        "buildtype": args.romtype,
         "datetime": int(os.path.getmtime(args.zip_path)),
         "filename": filename,
         "id": digest.hexdigest(),

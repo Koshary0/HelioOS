@@ -1,8 +1,9 @@
 #!/bin/bash
 set -e
-DEVICE="${1:?usage: build.sh <device-codename> [source-dir]}"
-SOURCE_DIR="${2:-$HOME/android/helio}"
+DEVICE="${1:?usage: build.sh <device-codename> [vanilla|gapps] [source-dir]}"
+FLAVOUR="${2:-vanilla}"
+SOURCE_DIR="${3:-$HOME/android/helio}"
 cd "$SOURCE_DIR"
 source build/envsetup.sh
-lunch "helio_${DEVICE}-userdebug" || breakfast "$DEVICE"
-mka bacon
+source vendor/helio/build/envsetup.sh
+helio "$DEVICE" userdebug "$FLAVOUR"

@@ -1,10 +1,16 @@
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
-
 include vendor/helio/config/version.mk
 include vendor/helio/config/packages.mk
 include vendor/helio/config/ota.mk
 
 DEVICE_PACKAGE_OVERLAYS += vendor/helio/overlay/common
 
+HELIO_BOOTANIMATION := $(firstword $(wildcard vendor/helio/bootanimation/$(TARGET_SCREEN_WIDTH)/bootanimation.zip) vendor/helio/bootanimation/1080/bootanimation.zip)
+
 PRODUCT_COPY_FILES += \
-    vendor/helio/bootanimation/bootanimation.zip:$(TARGET_COPY_OUT_SYSTEM)/media/bootanimation.zip
+    $(HELIO_BOOTANIMATION):$(TARGET_COPY_OUT_SYSTEM)/media/bootanimation.zip \
+    vendor/helio/prebuilt/common/addon.d/50-helio.sh:$(TARGET_COPY_OUT_SYSTEM)/addon.d/50-helio.sh
+
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.config.ringtone=Callisto.ogg \
+    ro.config.notification_sound=Argon.ogg \
+    ro.config.alarm_alert=Timer.ogg

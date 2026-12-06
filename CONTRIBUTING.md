@@ -29,3 +29,12 @@
 - Target the `main` branch.
 - Describe what was tested and on which device, or state explicitly that the change is untested.
 - Do not include signing keys, certificates, or any private credentials.
+
+## Overlays
+
+- Static values that must be applied at build time live under
+  `vendor/helio/overlay/common/`, in the path of their target package.
+- Values that must not be packaged as runtime resource overlays belong
+  in a dedicated non-RRO location; ask in the pull request if unsure.
+- Runtime resource overlays for HelioOS features are separate packages
+  under `vendor/helio/overlay/rro/`, one package per feature.

@@ -1,7 +1,7 @@
 out/
 target/
 *.zip
-!vendor/helio/bootanimation/bootanimation.zip
+!vendor/helio/bootanimation/*/bootanimation.zip
 *.pk8
 *.x509.pem
 *.pem
@@ -10,3 +10,4 @@ target/
 keys/
 certs/
 .DS_Store
+vendor/helio-priv/

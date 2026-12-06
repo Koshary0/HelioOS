@@ -1,0 +1,4 @@
+Build type: UNOFFICIAL
+Device: Redmi Note 10S (rosemary)
+Maintainer:
+Required firmware: see device page
