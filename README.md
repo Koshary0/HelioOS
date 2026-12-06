@@ -319,6 +319,29 @@ System-level surfaces (SystemUI, the framework) are not apps and
 cannot be previewed this way; they need a GSI boot via DSU or a
 flashed build.
 
+## GSI Build for Live Testing
+
+HelioOS can be built as a Generic System Image so the full interface
+can be tried live on a device before any device-specific build:
+
+```bash
+bash scripts/build-gsi.sh
+```
+
+The script generates a minimal GSI product (`helio_gsi_arm64`, under
+`device/helio/gsi` in the source tree) that inherits the AxionOS
+product configuration, builds `system.img`, and prints the DSU
+instructions: install DSU Sideloader on the device, pick the image,
+and reboot into the temporary DSU session; a normal reboot returns
+to the installed system untouched.
+
+Two honest limits: neither AxionOS nor LineageOS ships a GSI product
+in-tree, so this product definition is HelioOS's own and is
+unverified until the first build runs; and a GSI runs on the
+device's existing vendor, so it is an interface and feature test
+bed, not a daily-driver build (radio, camera, and other
+hardware paths depend on the device vendor and kernel).
+
 ## Building
 
 ```bash
