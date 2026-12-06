@@ -82,7 +82,15 @@ using the same Settings homepage injection mechanism as LineageParts.
 It collects the HelioOS-only surface in one place: HelioOS version,
 device and build type read live from the `ro.helio.*` properties, call
 recording (BCR), system updates (Updater), wallpaper and accents, and
-the project page. Because it is a separate app, HelioOS does not fork
+the project page.
+
+Its Device IDs screen shows the current Android ID and every installed
+app's per-app Android ID (SSAID), and can randomize or set a custom ID
+for a single app or for all apps at once. The original SSAID store is
+backed up automatically before the first change, named profiles of the
+full ID set can be saved and re-applied, and changes take full effect
+after a reboot. HelioParts runs as the system user to access the SSAID
+store at `/data/system/users/0/settings_ssaid.xml`. Because it is a separate app, HelioOS does not fork
 the LineageOS Settings app, which keeps rebasing onto new LineageOS
 versions simple.
 

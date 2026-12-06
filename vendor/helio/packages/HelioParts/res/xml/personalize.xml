@@ -28,6 +28,14 @@
                 android:targetPackage="com.chiller3.bcr" />
         </Preference>
         <Preference
+            android:key="device_id"
+            android:title="@string/device_id_title"
+            android:summary="@string/device_id_summary">
+            <intent
+                android:targetPackage="org.helioos.parts"
+                android:targetClass="org.helioos.parts.DeviceIdActivity" />
+        </Preference>
+        <Preference
             android:key="updates"
             android:title="@string/updates_title"
             android:summary="@string/updates_summary">
