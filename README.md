@@ -1,31 +1,53 @@
 # HelioOS
 
-اسم HelioOS اسم عمل مؤقت وقابل للتغيير قبل أول إصدار رسمي.
+HelioOS is a custom Android distribution based on Android 16 and LineageOS 23.2. It is a device-agnostic project: any device with a LineageOS-compatible device tree, kernel source, and vendor blobs can be built with it.
 
-HelioOS مشروع روم مخصص عام مبني على Android 16 عبر LineageOS 23.2، غير مرتبط بجهاز أو شركة أو معالج معين. أي جهاز يملك شجرة جهاز (Device Tree) وكيرنل وملفات Vendor متوافقة مع LineageOS يمكن بناؤه بهذا المشروع، بنفس الطريقة التي تعمل بها مشاريع الرومات المعدلة العامة. الهوية البصرية: لوجو المدار بتدرج بنفسجي #7C3AED إلى أزرق #2563EB على خلفية سوداء.
+> HelioOS is a working name and may change before the first stable release.
 
-## هيكل المستودع
+## Overview
 
-| المسار | المحتوى |
+HelioOS ships as a vendor layer (`vendor/helio`) that is merged into a LineageOS source tree at build time. The layer provides the project identity, branding, accent overlays, build properties, and OTA update configuration, while the Android platform itself comes from LineageOS.
+
+| Item | Value |
 |---|---|
-| `manifest/helio.xml` | ملف local manifest عام يضيف `vendor/helio` فقط، دون أي جهاز |
-| `manifest/examples/` | أمثلة ملفات local manifest لإضافة أشجار جهاز معين، وقالب عام لأي جهاز |
-| `vendor/helio/config/` | إعدادات البناء والإصدار والتحديثات |
-| `vendor/helio/overlay/` | طبقات RRO وموارد إطار العمل |
-| `vendor/helio/bootanimation/` | أنيميشن الإقلاع الافتراضي 1080x2400، ويمكن استبداله بأي دقة تناسب الجهاز |
-| `vendor/helio/branding/` | اللوجو بصيغ PNG |
-| `products/templates/` | قالب ملف منتج عام لأي جهاز |
-| `products/examples/` | مثال كامل لملف منتج جاهز (rosemary) |
-| `scripts/` | سكربتات الإعداد والمزامنة والبناء والمفاتيح |
-| `ota/examples/` | مثال ملف JSON لتطبيق التحديثات، ويتم إنشاء ملف لكل جهاز بنفس الصيغة |
+| Android version | 16 |
+| Base | LineageOS 23.2 |
+| Vendor path | `vendor/helio` |
+| Build properties | `ro.helio.*` |
+| Accent palette | Violet `#7C3AED` to blue `#2563EB` on black |
 
-## إضافة جهاز جديد
+## Repository Layout
 
-1. انسخ `manifest/examples/TEMPLATE.xml` إلى `.repo/local_manifests/<device>.xml` واستبدل القيم `VENDOR` و `DEVICE` و `PLATFORM` و `ORG` ببيانات شجرات الجهاز، أو استخدم أحد الأمثلة الجاهزة إن وجد.
-2. انسخ `products/templates/helio_device.mk.template` إلى شجرة الجهاز باسم `helio_<device>.mk` واستبدل القيم التوضيحية فيه، مع ملف `AndroidProducts.mk` كما في `products/examples/`.
-3. ابن الجهاز بالأمر `bash scripts/build.sh <device>`.
+| Path | Contents |
+|---|---|
+| `manifest/helio.xml` | Local manifest that adds `vendor/helio` to a LineageOS tree |
+| `manifest/examples/` | Per-device local manifest examples and a generic template |
+| `vendor/helio/config/` | Build, version, package, and OTA configuration |
+| `vendor/helio/overlay/` | Framework resource overlays and the RRO accent overlay |
+| `vendor/helio/bootanimation/` | Default boot animation (1080x2400, replaceable per device resolution) |
+| `vendor/helio/branding/` | Project logo in color, white, and black variants |
+| `products/templates/` | Generic product makefile template for new devices |
+| `products/examples/` | Complete worked product example (rosemary) |
+| `scripts/` | Environment setup, sync, build, signing key, and OTA tooling |
+| `ota/examples/` | Example OTA metadata in LineageOS Updater format |
 
-## المزامنة
+## Requirements
+
+- 64-bit Linux (Ubuntu 22.04 or 24.04 recommended)
+- At least 32 GB of RAM (64 GB recommended)
+- At least 400 GB of free disk space
+- A reliable internet connection for the initial source sync
+
+## Getting Started
+
+Sync the source tree with the provided script:
+
+```bash
+bash scripts/setup-env.sh
+bash scripts/sync.sh
+```
+
+Or perform the same steps manually:
 
 ```bash
 mkdir -p ~/android/helio
@@ -36,23 +58,21 @@ cp manifest/helio.xml .repo/local_manifests/helio.xml
 repo sync -c -j$(nproc --all)
 ```
 
-أو مباشرة:
+The branch passed to `repo init` must match the branch of every device tree used in the build. When moving to a newer LineageOS branch, update the branch and every `revision` value in the manifest examples in the same change.
+
+## Adding a Device
+
+1. Copy `manifest/examples/TEMPLATE.xml` to `.repo/local_manifests/<device>.xml` and replace the `VENDOR`, `DEVICE`, `PLATFORM`, and `ORG` placeholders with the values of the device trees, or use a ready-made example from `manifest/examples/` when one exists.
+2. Copy `products/templates/helio_device.mk.template` into the device tree as `helio_<device>.mk`, replace the placeholder values, and register it in the device tree `AndroidProducts.mk` as shown in `products/examples/`.
+3. Build the device with `bash scripts/build.sh <device>`.
+
+## Building
 
 ```bash
-bash scripts/sync.sh
-```
-
-يجب أن يطابق فرع `repo init` فروع أشجار الجهاز المستخدمة، وعند الانتقال إلى فرع أحدث من LineageOS يتم تغيير الفرع وقيم `revision` في ملفات الأمثلة معا في نفس الخطوة.
-
-## البناء
-
-```bash
-bash scripts/setup-env.sh
-bash scripts/sync.sh
 bash scripts/build.sh <device>
 ```
 
-أو يدويا من جذر شجرة السورس:
+Or manually, from the root of the source tree:
 
 ```bash
 source build/envsetup.sh
@@ -60,22 +80,30 @@ lunch helio_<device>-userdebug
 mka bacon
 ```
 
-الناتج يكون في `out/target/product/<device>/` بصيغة ZIP قابلة للتفليش من الريكفري.
+The flashable ZIP is produced in `out/target/product/<device>/`.
 
-## مفاتيح التوقيع
+## Signing Keys
 
 ```bash
 bash scripts/generate-keys.sh ~/android/helio
 ```
 
-تنشأ المفاتيح في `~/.android-certs/helio/` ولا ترفع إلى GitHub أبدا. للإصدارات الرسمية يتم ضبط المتغير `PRODUCT_DEFAULT_DEV_CERTIFICATE` على مسار مفتاح releasekey.
+Keys are generated in `~/.android-certs/helio/` and must never be committed to this repository. For official releases, set `PRODUCT_DEFAULT_DEV_CERTIFICATE` to the generated `releasekey`.
 
-## التحديثات OTA
+## OTA Updates
 
-بعد بناء ملف ZIP لأي جهاز:
+After building a ZIP for a device:
 
 ```bash
 python3 scripts/ota.py out/target/product/<device>/<file>.zip <device>
 ```
 
-يتم إنشاء أو تحديث `ota/<device>.json` بصيغة تطبيق LineageOS Updater، ويرفع ملف ZIP إلى رابط التحميل المطابق للقيمة `url` داخل الملف. خاصية `ro.helio.updater.url` مضبوطة في `vendor/helio/config/ota.mk`.
+This creates or updates `ota/<device>.json` in LineageOS Updater format. Upload the ZIP to the download location matching the `url` value in the generated file. The updater endpoint exposed to builds is configured through `ro.helio.updater.url` in `vendor/helio/config/ota.mk`.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution rules, commit conventions, and authorship requirements.
+
+## License
+
+See [NOTICE.md](NOTICE.md) for licensing, trademark, and credit requirements. Kernel sources for every supported device are licensed under GPLv2 and are published with each release.
