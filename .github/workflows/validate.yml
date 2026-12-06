@@ -1,0 +1,42 @@
+name: Validate
+on:
+  push:
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate project files
+        run: |
+          python3 - <<'PYEOF'
+          import glob
+          import json
+          import sys
+          import xml.etree.ElementTree as ET
+          import zipfile
+          failed = False
+          for path in glob.glob("**/*.xml", recursive=True):
+              try:
+                  ET.parse(path)
+              except Exception as error:
+                  print(path, error)
+                  failed = True
+          for path in glob.glob("ota/**/*.json", recursive=True):
+              try:
+                  with open(path) as handle:
+                      json.load(handle)
+              except Exception as error:
+                  print(path, error)
+                  failed = True
+          archive = zipfile.ZipFile("vendor/helio/bootanimation/bootanimation.zip")
+          names = archive.namelist()
+          if "desc.txt" not in names:
+              print("desc.txt missing from bootanimation.zip")
+              failed = True
+          for info in archive.infolist():
+              if info.compress_type != zipfile.ZIP_STORED:
+                  print("entry not stored:", info.filename)
+                  failed = True
+          sys.exit(1 if failed else 0)
+          PYEOF

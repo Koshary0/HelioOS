@@ -1,0 +1,12 @@
+out/
+target/
+*.zip
+!vendor/helio/bootanimation/bootanimation.zip
+*.pk8
+*.x509.pem
+*.pem
+*.key
+.android-certs/
+keys/
+certs/
+.DS_Store

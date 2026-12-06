@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <remote name="github" fetch="https://github.com/" />
+    <project path="device/xiaomi/rosemary" name="xiaomi-mt6785-dev/android_device_xiaomi_rosemary" remote="github" revision="lineage-22.2" />
+    <project path="vendor/xiaomi/rosemary" name="xiaomi-mt6785-dev/proprietary_vendor_xiaomi_rosemary" remote="github" revision="lineage-22.2" />
+    <project path="kernel/xiaomi/mt6785" name="xiaomi-mt6785-dev/android_kernel_xiaomi_mt6785" remote="github" revision="lineage-22.2" />
+    <project path="hardware/xiaomi" name="LineageOS/android_hardware_xiaomi" remote="github" revision="lineage-22.2" />
+    <project path="device/mediatek/sepolicy_vndr" name="LineageOS/android_device_mediatek_sepolicy_vndr" remote="github" revision="lineage-22.2" />
+</manifest>

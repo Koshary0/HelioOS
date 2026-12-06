@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent_material_dark">#A78BFA</color>
+    <color name="accent_material_light">#7C3AED</color>
+    <color name="accent_device_default_dark">#A78BFA</color>
+    <color name="accent_device_default_light">#7C3AED</color>
+    <color name="accent_secondary_material_dark">#60A5FA</color>
+    <color name="accent_secondary_material_light">#2563EB</color>
+    <color name="primary_material_dark">#0D0A1A</color>
+    <color name="primary_material_light">#F5F3FF</color>
+    <color name="primary_dark_material_dark">#000000</color>
+    <color name="primary_dark_material_light">#DDD6FE</color>
+    <color name="background_material_dark">#000000</color>
+    <color name="background_floating_material_dark">#0D0A1A</color>
+</resources>
