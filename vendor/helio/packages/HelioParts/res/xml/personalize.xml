@@ -23,7 +23,9 @@
             android:key="themes"
             android:title="@string/themes_title"
             android:summary="@string/themes_summary">
-            <intent android:action="android.intent.action.SET_WALLPAPER" />
+            <intent
+                android:action="android.intent.action.MAIN"
+                android:targetPackage="com.android.axion.themepicker" />
         </Preference>
         <Preference
             android:key="lockscreen"

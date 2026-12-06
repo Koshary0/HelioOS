@@ -1,5 +1,16 @@
 PRODUCT_PACKAGES += \
-    BCR \
     HelioParts \
+    AxThemePicker \
+    AxWallpaperEffects \
+    AxDiagnostics \
+    GameSpace
+
+ifneq ($(TARGET_HELIO_EXCLUDE_BCR),true)
+PRODUCT_PACKAGES += BCR
+endif
+
+ifneq ($(TARGET_HELIO_EXCLUDE_SANDBOX),true)
+PRODUCT_PACKAGES += \
     AxSandbox \
     AppLocker
+endif

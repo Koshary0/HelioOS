@@ -1,0 +1,8 @@
+android_app {
+    name: "HelioRemovePackages",
+    manifest: "AndroidManifest.xml",
+    certificate: "platform",
+    overrides: [
+        "AudioFX",
+    ],
+}

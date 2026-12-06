@@ -66,8 +66,8 @@ public class MainActivity extends Activity {
                 case "display_engine":
                     return launch(lineageParts("org.lineageos.lineageparts.LIVEDISPLAY_SETTINGS"));
                 case "diagnostics":
-                    return launch(new Intent("android.settings.DEVICE_INFO_SETTINGS")
-                            .setPackage("com.android.settings"));
+                    return launch(new Intent(Intent.ACTION_MAIN)
+                            .setPackage("com.axion.diagnostics"));
                 case "trust":
                     return launch(lineageParts("org.lineageos.lineageparts.TRUST_INTERFACE"));
                 default:

@@ -1,0 +1,5 @@
+PRODUCT_DEXPREOPT_SPEED_APPS += \
+    Settings \
+    HelioParts
+
+PRODUCT_DEX_PREOPT_DEFAULT_COMPILER_FILTER := speed-profile

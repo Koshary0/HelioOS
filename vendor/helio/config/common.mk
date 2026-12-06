@@ -2,6 +2,7 @@ include vendor/helio/config/version.mk
 include vendor/helio/config/packages.mk
 include vendor/helio/config/ota.mk
 include vendor/helio/config/dolby.mk
+include vendor/helio/config/performance.mk
 
 DEVICE_PACKAGE_OVERLAYS += vendor/helio/overlay/common
 
