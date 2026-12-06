@@ -125,6 +125,28 @@ uses the platform's own isolation mechanism instead. Android allows
 only one managed profile per user; if another app already created
 one, the Sandbox screen explains this instead of failing silently.
 
+## Look and Theming
+
+HelioOS does not fork the Settings app. The settings experience is the
+stock Android 16 design that ships with LineageOS 23.2: grouped,
+rounded category cards on the homepage, with the Personalize entry
+injected by HelioParts as a regular homepage entry.
+
+Theming is Material You dynamic color, driven by the wallpaper:
+
+- No HelioOS overlay overrides the system accent or background colors
+  anymore. Earlier static accent overlays were removed on purpose so
+  nothing fights the dynamic palette.
+- The default wallpaper is the HelioOS orbit artwork, so a fresh
+  install derives a purple/blue dynamic palette from it and still
+  looks branded out of the box.
+- Changing the wallpaper re-derives the whole system palette,
+  including the Settings background tint and HelioParts, which uses
+  the device-default settings theme and follows dynamic color like
+  the rest of the system.
+- Users who prefer a fixed color can pick a preset in Wallpaper &
+  style; dynamic color then follows that choice instead.
+
 ## SELinux Policy
 
 HelioOS ships its own SELinux policy in `vendor/helio/sepolicy/`,

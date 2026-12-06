@@ -6,8 +6,4 @@
     <color name="helio_blue_light">#60A5FA</color>
     <color name="helio_background">#000000</color>
     <color name="helio_surface_dark">#0D0A1A</color>
-    <color name="accent_material_dark">#A78BFA</color>
-    <color name="accent_material_light">#7C3AED</color>
-    <color name="background_material_dark">#000000</color>
-    <color name="background_floating_material_dark">#0D0A1A</color>
 </resources>

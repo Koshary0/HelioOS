@@ -8,6 +8,7 @@
 - Manifest restructured to `default.xml` plus `snippets/helio.xml`.
 - Added `common_full_phone.mk` entry point.
 - Builds are permanently vanilla: the GMS variant option and `gms.mk` were removed.
+- Theming is now Material You dynamic color: removed the static HelioAccentOverlay RRO and the framework accent/background overrides so the system palette (including the Settings background) is derived from the wallpaper. The default orbit wallpaper yields the purple/blue brand palette on first boot.
 - Added HelioSandbox: HelioOS's own managed-profile sandbox inside HelioParts (profile-owner provisioning, app cloning, launch, removal, and full profile removal), with its privileged-permission allowlist. Researched against the AxionOS/crDroid implementation, which requires frameworks/base forks and is therefore not used.
 - Added Dolby Atmos through the hardware/dolby tree (LunarisDolby app, DAX3 libraries, DMS HAL service, Dolby Codec2 decoders), inherited from the HelioOS product config and linked from the Personalize hub. Device-side audio configuration steps are documented in the README.
 - Added the HelioOS SELinux policy: HelioParts runs in a dedicated `helio_parts` domain (seapp_contexts by package and platform signature) whose only data grant is read/write on `system_data_file` for the SSAID store. Enforcing only, no permissive domains, no neverallow changes.
