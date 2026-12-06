@@ -38,6 +38,14 @@
             android:title="@string/sound_title"
             android:summary="@string/sound_summary" />
         <Preference
+            android:key="dolby"
+            android:title="@string/dolby_title"
+            android:summary="@string/dolby_summary">
+            <intent
+                android:action="android.intent.action.MAIN"
+                android:targetPackage="org.lunaris.dolby" />
+        </Preference>
+        <Preference
             android:key="audiofx"
             android:title="@string/audiofx_title"
             android:summary="@string/audiofx_summary">

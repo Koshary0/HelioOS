@@ -48,6 +48,8 @@
     <string name="ui_features_summary">Status bar, clock, battery and network traffic</string>
     <string name="sound_title">Sound</string>
     <string name="sound_summary">Volumes, ringtones and vibration</string>
+    <string name="dolby_title">Dolby Atmos</string>
+    <string name="dolby_summary">Lunaris Dolby sound processing and equalizer</string>
     <string name="audiofx_title">AudioFX</string>
     <string name="audiofx_summary">System-wide audio equalizer</string>
     <string name="gestures_title">Gestures</string>

@@ -13,3 +13,11 @@ Every contribution or cherry-pick taken from another project must keep its origi
 - BCR (Basic Call Recorder) 3.12, Copyright (C) chenxiaolong, licensed
   under the GNU General Public License v3.0. Source code:
   https://github.com/chenxiaolong/BCR
+- LunarisDolby and the Dolby integration tree (hardware/dolby),
+  Copyright (C) the FlamingoOS Project and contributors, licensed under
+  the Apache License 2.0. Source code:
+  https://github.com/Ghosuto/hardware_dolby
+- The Dolby DAX libraries, the Dolby DMS HAL service, and the Dolby
+  Codec2 components shipped by hardware/dolby are proprietary software
+  owned by Dolby Laboratories. They are included for use on devices
+  whose original firmware licensed Dolby technology.

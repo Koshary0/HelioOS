@@ -2,4 +2,5 @@
 <manifest>
     <remote name="helio-github" fetch="https://github.com/" />
     <project path="vendor/helio" name="Koshary0/HelioOS" remote="helio-github" revision="main" />
+    <project path="hardware/dolby" name="Ghosuto/hardware_dolby" remote="helio-github" revision="16" />
 </manifest>

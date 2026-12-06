@@ -126,6 +126,28 @@ weakens platform neverallow rules.
   the file.
 - BCR runs in the stock `priv_app` domain; it needs no extra policy.
 
+## Dolby Atmos
+
+Dolby Atmos is integrated through the `hardware/dolby` tree (added by
+the HelioOS manifest snippet), which provides the LunarisDolby control
+app (`org.lunaris.dolby`), the DAX3 software processing libraries, the
+Dolby DMS HAL service, and Dolby Codec2 decoders for AC-3, E-AC-3, and
+AC-4. `vendor/helio/config/dolby.mk` inherits the tree's product
+configuration when the tree is present. Software DAP is the default;
+set `USE_HWDAP := true` before the HelioOS config is included to use
+hardware DAP on devices that provide it.
+
+Device maintainers must complete three device-side steps, which cannot
+live in this generic layer:
+
+1. Add `<Include href="media_codecs_dolby_audio.xml" />` to the
+   device's vendor media codecs configuration.
+2. Register the Dolby DAP effect (`libswdap`, or `libhwdap` for
+   hardware DAP) in the device's `audio_effects.xml`.
+3. On MediaTek devices, allow the DMS HAL to read MediaTek audio
+   properties in the device sepolicy (`hal_dms_default.te`):
+   `get_prop(hal_dms_default, vendor_mtk_audio_prop)`
+
 ## Call Recording
 
 HelioOS builds are vanilla and use the AOSP Dialer, which never plays a
