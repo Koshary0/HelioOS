@@ -18,6 +18,66 @@
             android:title="@string/android_title"
             android:selectable="false" />
     </PreferenceCategory>
+    <PreferenceCategory android:title="@string/category_personalize">
+        <Preference
+            android:key="themes"
+            android:title="@string/themes_title"
+            android:summary="@string/themes_summary">
+            <intent android:action="android.intent.action.SET_WALLPAPER" />
+        </Preference>
+        <Preference
+            android:key="lockscreen"
+            android:title="@string/lockscreen_title"
+            android:summary="@string/lockscreen_summary" />
+        <Preference
+            android:key="ui_features"
+            android:title="@string/ui_features_title"
+            android:summary="@string/ui_features_summary" />
+        <Preference
+            android:key="sound"
+            android:title="@string/sound_title"
+            android:summary="@string/sound_summary" />
+        <Preference
+            android:key="audiofx"
+            android:title="@string/audiofx_title"
+            android:summary="@string/audiofx_summary">
+            <intent
+                android:action="android.intent.action.MAIN"
+                android:targetPackage="org.lineageos.audiofx" />
+        </Preference>
+        <Preference
+            android:key="gestures"
+            android:title="@string/gestures_title"
+            android:summary="@string/gestures_summary" />
+        <Preference
+            android:key="buttons"
+            android:title="@string/buttons_title"
+            android:summary="@string/buttons_summary" />
+        <Preference
+            android:key="routines"
+            android:title="@string/routines_title"
+            android:summary="@string/routines_summary" />
+        <Preference
+            android:key="performance"
+            android:title="@string/performance_title"
+            android:summary="@string/performance_summary" />
+        <Preference
+            android:key="battery"
+            android:title="@string/battery_title"
+            android:summary="@string/battery_summary" />
+        <Preference
+            android:key="multitasking"
+            android:title="@string/multitasking_title"
+            android:summary="@string/multitasking_summary" />
+        <Preference
+            android:key="display_engine"
+            android:title="@string/display_engine_title"
+            android:summary="@string/display_engine_summary" />
+        <Preference
+            android:key="diagnostics"
+            android:title="@string/diagnostics_title"
+            android:summary="@string/diagnostics_summary" />
+    </PreferenceCategory>
     <PreferenceCategory android:title="@string/category_features">
         <Preference
             android:key="call_recording"
@@ -36,18 +96,16 @@
                 android:targetClass="org.helioos.parts.DeviceIdActivity" />
         </Preference>
         <Preference
+            android:key="trust"
+            android:title="@string/trust_title"
+            android:summary="@string/trust_summary" />
+        <Preference
             android:key="updates"
             android:title="@string/updates_title"
             android:summary="@string/updates_summary">
             <intent
                 android:action="android.intent.action.MAIN"
                 android:targetPackage="org.lineageos.updater" />
-        </Preference>
-        <Preference
-            android:key="wallpaper"
-            android:title="@string/wallpaper_title"
-            android:summary="@string/wallpaper_summary">
-            <intent android:action="android.intent.action.SET_WALLPAPER" />
         </Preference>
         <Preference
             android:key="project"

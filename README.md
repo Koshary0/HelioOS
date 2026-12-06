@@ -84,6 +84,16 @@ device and build type read live from the `ro.helio.*` properties, call
 recording (BCR), system updates (Updater), wallpaper and accents, and
 the project page.
 
+The hub mirrors the category layout users expect from a ROM
+personalization menu: Themes, Lockscreen, UI Features (status bar and
+network traffic), Sound and AudioFX, Gestures, Buttons and power menu,
+Routines (LineageOS system profiles), Performance (charging control),
+Battery, Multitasking (launcher and recents), Display Engine
+(LiveDisplay), Diagnostics, and Trust. Each entry opens the real
+LineageOS or AOSP settings screen that implements the feature, resolved
+through the official LineageParts settings actions, with a graceful
+fallback message on devices where a screen is unavailable.
+
 Its Device IDs screen shows the current Android ID and every installed
 app's per-app Android ID (SSAID), and can randomize or set a custom ID
 for a single app or for all apps at once. The original SSAID store is

@@ -8,6 +8,7 @@
 - Manifest restructured to `default.xml` plus `snippets/helio.xml`.
 - Added `common_full_phone.mk` entry point.
 - Builds are permanently vanilla: the GMS variant option and `gms.mk` were removed.
+- HelioParts hub expanded with the full personalization category set (Themes, Lockscreen, UI Features, Sound, AudioFX, Gestures, Buttons and power menu, Routines via system profiles, Performance, Battery, Multitasking, Display Engine via LiveDisplay, Diagnostics, Trust), each opening the corresponding LineageOS or AOSP settings screen.
 - HelioParts gained a Device IDs screen: view the current Android ID and per-app SSAIDs, randomize or set custom IDs per app or device-wide, automatic backup of the original ID store, and named save/restore profiles.
 - Added HelioParts: a top-level Personalize entry on the Settings homepage collecting HelioOS version info, call recording, updates, and wallpaper and accents.
 - Silent call recording: the AOSP Dialer recorder is enabled for all regions via overlay (VOICE_CALL source, no announcement), and BCR 3.12 is bundled as a privileged system app for automatic recording.
