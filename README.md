@@ -2,7 +2,7 @@
 
 اسم HelioOS اسم عمل مؤقت وقابل للتغيير قبل أول إصدار رسمي.
 
-HelioOS مشروع روم مخصص عام مبني على LineageOS، غير مرتبط بجهاز أو شركة أو معالج معين. أي جهاز يملك شجرة جهاز (Device Tree) وكيرنل وملفات Vendor متوافقة مع LineageOS يمكن بناؤه بهذا المشروع، بنفس الطريقة التي تعمل بها مشاريع الرومات المعدلة العامة. الهوية البصرية: لوجو المدار بتدرج بنفسجي #7C3AED إلى أزرق #2563EB على خلفية سوداء.
+HelioOS مشروع روم مخصص عام مبني على Android 16 عبر LineageOS 23.2، غير مرتبط بجهاز أو شركة أو معالج معين. أي جهاز يملك شجرة جهاز (Device Tree) وكيرنل وملفات Vendor متوافقة مع LineageOS يمكن بناؤه بهذا المشروع، بنفس الطريقة التي تعمل بها مشاريع الرومات المعدلة العامة. الهوية البصرية: لوجو المدار بتدرج بنفسجي #7C3AED إلى أزرق #2563EB على خلفية سوداء.
 
 ## هيكل المستودع
 
@@ -30,7 +30,7 @@ HelioOS مشروع روم مخصص عام مبني على LineageOS، غير م�
 ```bash
 mkdir -p ~/android/helio
 cd ~/android/helio
-repo init -u https://github.com/LineageOS/android.git -b lineage-22.2 --git-lfs
+repo init -u https://github.com/LineageOS/android.git -b lineage-23.2 --git-lfs
 mkdir -p .repo/local_manifests
 cp manifest/helio.xml .repo/local_manifests/helio.xml
 repo sync -c -j$(nproc --all)
