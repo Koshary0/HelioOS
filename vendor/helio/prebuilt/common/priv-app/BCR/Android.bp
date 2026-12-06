@@ -1,0 +1,6 @@
+android_app_import {
+    name: "BCR",
+    apk: "BCR.apk",
+    privileged: true,
+    certificate: "PRESIGNED",
+}

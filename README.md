@@ -73,6 +73,22 @@ The branch passed to `repo init` must match the branch of every device tree used
 2. Copy `products/templates/helio_device.mk.template` into the device tree as `helio_<device>.mk`, replace the placeholder values, and register it in the device tree `AndroidProducts.mk` as shown in `products/examples/`.
 3. Build the device with `bash scripts/build.sh <device>`.
 
+## Call Recording
+
+HelioOS builds are vanilla and use the AOSP Dialer, which never plays a
+recording announcement to the other party (that announcement is a Google
+Dialer behavior). Two silent recording paths are provided:
+
+- The Dialer's built-in recorder is enabled for all regions through a
+  resource overlay (`call_recording_enabled`), using the `VOICE_CALL`
+  audio source so both sides of the call are captured where the device
+  audio HAL supports it.
+- [BCR](https://github.com/chenxiaolong/BCR) 3.12 by chenxiaolong is
+  bundled as a privileged system app with its official privileged
+  permissions, for automatic recording of every call. BCR has no network
+  permission and stores recordings locally. Call recording laws differ by
+  country; the user of the device is responsible for complying with them.
+
 ## Design Decision: Vendor Path
 
 HelioOS intentionally uses its own vendor path, `vendor/helio`, instead of

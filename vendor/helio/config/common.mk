@@ -8,7 +8,8 @@ HELIO_BOOTANIMATION := $(firstword $(wildcard vendor/helio/bootanimation/$(TARGE
 
 PRODUCT_COPY_FILES += \
     $(HELIO_BOOTANIMATION):$(TARGET_COPY_OUT_SYSTEM)/media/bootanimation.zip \
-    vendor/helio/prebuilt/common/addon.d/50-helio.sh:$(TARGET_COPY_OUT_SYSTEM)/addon.d/50-helio.sh
+    vendor/helio/prebuilt/common/addon.d/50-helio.sh:$(TARGET_COPY_OUT_SYSTEM)/addon.d/50-helio.sh \
+    vendor/helio/prebuilt/common/etc/permissions/privapp-permissions-bcr.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-bcr.xml
 
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.config.ringtone=Callisto.ogg \
