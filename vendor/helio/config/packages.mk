@@ -5,6 +5,12 @@ PRODUCT_PACKAGES += \
     AxDiagnostics \
     GameSpace
 
+ifneq ($(TARGET_HELIO_EXCLUDE_AXIONPARTS),true)
+PRODUCT_PACKAGES += \
+    AxionParts \
+    AxQuickLook
+endif
+
 ifneq ($(TARGET_HELIO_EXCLUDE_BCR),true)
 PRODUCT_PACKAGES += BCR
 endif

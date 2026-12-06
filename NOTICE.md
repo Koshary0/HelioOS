@@ -13,7 +13,7 @@ Every contribution or cherry-pick taken from another project must keep its origi
 - BCR (Basic Call Recorder) 3.12, Copyright (C) chenxiaolong, licensed
   under the GNU General Public License v3.0. Source code:
   https://github.com/chenxiaolong/BCR
-- AxSandbox, AppLocker, AxThemePicker, AxWallpaperEffects,
+- AxSandbox, AppLocker, AxionParts, AxQuickLook, AxThemePicker, AxWallpaperEffects,
   AxDiagnostics, GameSpace, axion_sdk, and the frameworks/base fork,
   Copyright (C) the AxionOS Project and contributors, licensed under
   the Apache License 2.0. Source code: https://github.com/AxionAOSP

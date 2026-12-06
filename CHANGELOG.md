@@ -8,6 +8,7 @@
 - Manifest restructured to `default.xml` plus `snippets/helio.xml`.
 - Added `common_full_phone.mk` entry point.
 - Builds are permanently vanilla: the GMS variant option and `gms.mk` were removed.
+- Adopted AxionParts and the AxQuickLook service as-is from AxionAOSP (Essentials and Performance screens: QuickLook, App Spoofing, Ignore Window Secure, No storage restrict, App optimisation, Background Manager, Kernel Manager, RAM Plus), gated by TARGET_HELIO_EXCLUDE_AXIONPARTS. HelioOS ships no keybox or integrity module for the TrickyStore / Play Integrity Fix screens.
 - Applied the cross-ROM study (LineageOS, crDroid, Evolution X, PixelOS, DerpFest, AlphaDroid, Infinity X, AxionOS): adopted AxThemePicker, AxWallpaperEffects, AxDiagnostics and GameSpace from AxionAOSP; added a performance config (dexpreopt speed-apps for Settings and HelioParts, speed-profile default compiler filter); AudioFX is now evicted by the Soong overrides pattern whenever Dolby is included; feature opt-out gates TARGET_HELIO_EXCLUDE_DOLBY/_BCR/_SANDBOX added.
 - Adopted the AxionOS Sandbox as-is at the owner's direction: the manifest now syncs AxionAOSP's AxSandbox, AppLocker, and axion_sdk, and replaces frameworks/base with AxionAOSP's LineageOS 23.2 framework fork, which hosts the sandbox services in system_server. The hub's Sandbox entry opens the Axion app.
 - Removed HelioSandbox, the managed-profile sandbox built into HelioParts, superseded by the AxionOS port; HelioParts' permission allowlist is trimmed back to the Device IDs requirements.
