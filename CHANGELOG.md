@@ -8,6 +8,8 @@
 - Manifest restructured to `default.xml` plus `snippets/helio.xml`.
 - Added `common_full_phone.mk` entry point.
 - Builds are permanently vanilla: the GMS variant option and `gms.mk` were removed.
+- Added the HelioOS SELinux policy: HelioParts runs in a dedicated `helio_parts` domain (seapp_contexts by package and platform signature) whose only data grant is read/write on `system_data_file` for the SSAID store. Enforcing only, no permissive domains, no neverallow changes.
+- Fixed the Device IDs store handling for Android Binary XML (ABX): Android 12+ writes settings files in ABX, so the SSAID store is now read and rewritten in whichever format the build actually uses, with byte-exact backup and restore.
 - HelioParts hub expanded with the full personalization category set (Themes, Lockscreen, UI Features, Sound, AudioFX, Gestures, Buttons and power menu, Routines via system profiles, Performance, Battery, Multitasking, Display Engine via LiveDisplay, Diagnostics, Trust), each opening the corresponding LineageOS or AOSP settings screen.
 - HelioParts gained a Device IDs screen: view the current Android ID and per-app SSAIDs, randomize or set custom IDs per app or device-wide, automatic backup of the original ID store, and named save/restore profiles.
 - Added HelioParts: a top-level Personalize entry on the Settings homepage collecting HelioOS version info, call recording, updates, and wallpaper and accents.

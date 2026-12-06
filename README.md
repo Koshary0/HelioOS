@@ -28,6 +28,7 @@ HelioOS ships as a vendor layer (`vendor/helio`) that is merged into a LineageOS
 | `vendor/helio/build/` | In-tree build front-end (`helio` envsetup function) |
 | `vendor/helio/prebuilt/` | Files copied verbatim into builds (addon.d backup script, bundled apps) |
 | `vendor/helio/packages/` | HelioOS app sources (HelioParts, the Personalize settings hub) |
+| `vendor/helio/sepolicy/` | HelioOS SELinux policy (dedicated `helio_parts` domain) |
 | `vendor/helio/overlay/` | Framework resource overlays and the RRO accent overlay |
 | `vendor/helio/bootanimation/` | Default boot animation (1080x2400, replaceable per device resolution) |
 | `vendor/helio/branding/` | Project logo in color, white, and black variants |
@@ -103,6 +104,27 @@ after a reboot. HelioParts runs as the system user to access the SSAID
 store at `/data/system/users/0/settings_ssaid.xml`. Because it is a separate app, HelioOS does not fork
 the LineageOS Settings app, which keeps rebasing onto new LineageOS
 versions simple.
+
+## SELinux Policy
+
+HelioOS ships its own SELinux policy in `vendor/helio/sepolicy/`,
+registered through `SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS`. The policy is
+enforcing-only: HelioOS never sets permissive domains and never
+weakens platform neverallow rules.
+
+- HelioParts runs in a dedicated domain, `helio_parts`, assigned by
+  package name and platform signature in `seapp_contexts`, instead of
+  the shared `system_app` domain.
+- The only data access the domain receives is read/write on
+  `system_data_file` files, which is what the Device IDs feature needs
+  to reach the SSAID store (`settings_ssaid.xml`). Directory traversal
+  is already granted to all domains by the platform policy.
+- The SSAID store is deliberately not relabeled: it is owned and
+  rewritten by the SettingsProvider inside `system_server`, and a
+  custom label would not survive file recreation without type
+  transition rules. Access is granted to the domain, not by moving
+  the file.
+- BCR runs in the stock `priv_app` domain; it needs no extra policy.
 
 ## Call Recording
 

@@ -4,9 +4,15 @@ import android.content.Context;
 import android.content.pm.PackageInfo;
 import android.util.Xml;
 
+import com.android.internal.util.BinaryXmlPullParser;
+import com.android.internal.util.BinaryXmlSerializer;
+
 import org.json.JSONObject;
 import org.xmlpull.v1.XmlPullParser;
+import org.xmlpull.v1.XmlSerializer;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -43,24 +49,61 @@ public class SsaidManager {
         return builder.toString();
     }
 
-    public Map<String, String> loadIds() throws Exception {
-        Map<String, String> ids = new LinkedHashMap<>();
-        InputStream in = new FileInputStream(SSAID_FILE);
+    private byte[] readBytes(File file) throws Exception {
+        FileInputStream in = new FileInputStream(file);
         try {
-            XmlPullParser parser = Xml.newPullParser();
-            parser.setInput(in, StandardCharsets.UTF_8.name());
-            int event;
-            while ((event = parser.next()) != XmlPullParser.END_DOCUMENT) {
-                if (event == XmlPullParser.START_TAG && "setting".equals(parser.getName())) {
-                    String pkg = parser.getAttributeValue(null, "package");
-                    String value = parser.getAttributeValue(null, "value");
-                    if (pkg != null && value != null) {
-                        ids.put(pkg, value);
-                    }
-                }
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buffer = new byte[8192];
+            int read;
+            while ((read = in.read(buffer)) != -1) {
+                out.write(buffer, 0, read);
             }
+            return out.toByteArray();
         } finally {
             in.close();
+        }
+    }
+
+    private void writeBytes(File file, byte[] data) throws Exception {
+        FileOutputStream out = new FileOutputStream(file, false);
+        try {
+            out.write(data);
+            out.getFD().sync();
+        } finally {
+            out.close();
+        }
+    }
+
+    private boolean isAbx(byte[] data) {
+        return data.length > 4 && data[0] == 'A' && data[1] == 'B' && data[2] == 'X'
+                && data[3] == 0;
+    }
+
+    private XmlPullParser newParser(byte[] data) throws Exception {
+        XmlPullParser parser;
+        InputStream in = new ByteArrayInputStream(data);
+        if (isAbx(data)) {
+            parser = new BinaryXmlPullParser();
+            parser.setInput(in, null);
+        } else {
+            parser = Xml.newPullParser();
+            parser.setInput(in, StandardCharsets.UTF_8.name());
+        }
+        return parser;
+    }
+
+    public Map<String, String> loadIds() throws Exception {
+        Map<String, String> ids = new LinkedHashMap<>();
+        XmlPullParser parser = newParser(readBytes(SSAID_FILE));
+        int event;
+        while ((event = parser.next()) != XmlPullParser.END_DOCUMENT) {
+            if (event == XmlPullParser.START_TAG && "setting".equals(parser.getName())) {
+                String pkg = parser.getAttributeValue(null, "package");
+                String value = parser.getAttributeValue(null, "value");
+                if (pkg != null && value != null) {
+                    ids.put(pkg, value);
+                }
+            }
         }
         return ids;
     }
@@ -82,11 +125,60 @@ public class SsaidManager {
 
     public void applyIds(Map<String, String> updates) throws Exception {
         backupOriginal();
-        String text = readRaw();
-        for (Map.Entry<String, String> entry : updates.entrySet()) {
-            text = replaceValue(text, entry.getKey(), entry.getValue());
+        byte[] data = readBytes(SSAID_FILE);
+        byte[] result;
+        if (isAbx(data)) {
+            result = rewriteAbx(data, updates);
+        } else {
+            String text = new String(data, StandardCharsets.UTF_8);
+            for (Map.Entry<String, String> entry : updates.entrySet()) {
+                text = replaceValue(text, entry.getKey(), entry.getValue());
+            }
+            result = text.getBytes(StandardCharsets.UTF_8);
         }
-        writeRaw(text);
+        writeBytes(SSAID_FILE, result);
+    }
+
+    private byte[] rewriteAbx(byte[] data, Map<String, String> updates) throws Exception {
+        XmlPullParser parser = newParser(data);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        XmlSerializer serializer = new BinaryXmlSerializer();
+        serializer.setOutput(out, StandardCharsets.UTF_8.name());
+        int event = parser.getEventType();
+        while (event != XmlPullParser.END_DOCUMENT) {
+            switch (event) {
+                case XmlPullParser.START_DOCUMENT:
+                    serializer.startDocument(StandardCharsets.UTF_8.name(), Boolean.TRUE);
+                    break;
+                case XmlPullParser.START_TAG: {
+                    serializer.startTag(parser.getNamespace(), parser.getName());
+                    String pkg = parser.getAttributeValue(null, "package");
+                    String replacement = pkg == null ? null : updates.get(pkg);
+                    for (int i = 0; i < parser.getAttributeCount(); i++) {
+                        String attrName = parser.getAttributeName(i);
+                        String attrValue = parser.getAttributeValue(i);
+                        if (replacement != null && "value".equals(attrName)
+                                && "setting".equals(parser.getName())) {
+                            attrValue = replacement;
+                        }
+                        serializer.attribute(parser.getAttributeNamespace(i), attrName, attrValue);
+                    }
+                    break;
+                }
+                case XmlPullParser.END_TAG:
+                    serializer.endTag(parser.getNamespace(), parser.getName());
+                    break;
+                case XmlPullParser.TEXT:
+                    serializer.text(parser.getText());
+                    break;
+                default:
+                    break;
+            }
+            event = parser.next();
+        }
+        serializer.endDocument();
+        serializer.flush();
+        return out.toByteArray();
     }
 
     private String replaceValue(String text, String pkg, String value) {
@@ -101,27 +193,6 @@ public class SsaidManager {
         return text.substring(0, matcher.start()) + newTag + text.substring(matcher.end());
     }
 
-    private String readRaw() throws Exception {
-        FileInputStream in = new FileInputStream(SSAID_FILE);
-        try {
-            byte[] data = new byte[(int) SSAID_FILE.length()];
-            int read = in.read(data);
-            return new String(data, 0, read, StandardCharsets.UTF_8);
-        } finally {
-            in.close();
-        }
-    }
-
-    private void writeRaw(String text) throws Exception {
-        FileOutputStream out = new FileOutputStream(SSAID_FILE, false);
-        try {
-            out.write(text.getBytes(StandardCharsets.UTF_8));
-            out.getFD().sync();
-        } finally {
-            out.close();
-        }
-    }
-
     private File originalFile() {
         return new File(mContext.getFilesDir(), "ssaid_original.xml");
     }
@@ -131,13 +202,7 @@ public class SsaidManager {
         if (backup.exists()) {
             return;
         }
-        String text = readRaw();
-        FileOutputStream out = new FileOutputStream(backup);
-        try {
-            out.write(text.getBytes(StandardCharsets.UTF_8));
-        } finally {
-            out.close();
-        }
+        writeBytes(backup, readBytes(SSAID_FILE));
     }
 
     public boolean hasOriginal() {
@@ -145,17 +210,7 @@ public class SsaidManager {
     }
 
     public void restoreOriginal() throws Exception {
-        File backup = originalFile();
-        FileInputStream in = new FileInputStream(backup);
-        String text;
-        try {
-            byte[] data = new byte[(int) backup.length()];
-            int read = in.read(data);
-            text = new String(data, 0, read, StandardCharsets.UTF_8);
-        } finally {
-            in.close();
-        }
-        writeRaw(text);
+        writeBytes(SSAID_FILE, readBytes(originalFile()));
     }
 
     private File profilesDir() {
@@ -184,26 +239,14 @@ public class SsaidManager {
         for (Map.Entry<String, String> entry : loadIds().entrySet()) {
             json.put(entry.getKey(), entry.getValue());
         }
-        FileOutputStream out = new FileOutputStream(new File(profilesDir(), name + ".json"));
-        try {
-            out.write(json.toString().getBytes(StandardCharsets.UTF_8));
-        } finally {
-            out.close();
-        }
+        writeBytes(new File(profilesDir(), name + ".json"),
+                json.toString().getBytes(StandardCharsets.UTF_8));
     }
 
     public void applyProfile(String name) throws Exception {
         File file = new File(profilesDir(), name + ".json");
-        FileInputStream in = new FileInputStream(file);
-        String text;
-        try {
-            byte[] data = new byte[(int) file.length()];
-            int read = in.read(data);
-            text = new String(data, 0, read, StandardCharsets.UTF_8);
-        } finally {
-            in.close();
-        }
-        JSONObject json = new JSONObject(text);
+        JSONObject json = new JSONObject(
+                new String(readBytes(file), StandardCharsets.UTF_8));
         Map<String, String> updates = new LinkedHashMap<>();
         java.util.Iterator<String> keys = json.keys();
         while (keys.hasNext()) {

@@ -4,6 +4,8 @@ include vendor/helio/config/ota.mk
 
 DEVICE_PACKAGE_OVERLAYS += vendor/helio/overlay/common
 
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += vendor/helio/sepolicy/system_ext/private
+
 HELIO_BOOTANIMATION := $(firstword $(wildcard vendor/helio/bootanimation/$(TARGET_SCREEN_WIDTH)/bootanimation.zip) vendor/helio/bootanimation/1080/bootanimation.zip)
 
 PRODUCT_COPY_FILES += \

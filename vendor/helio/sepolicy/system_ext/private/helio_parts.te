@@ -1,0 +1,5 @@
+type helio_parts, domain, coredomain;
+
+app_domain(helio_parts)
+
+allow helio_parts system_data_file:file rw_file_perms;

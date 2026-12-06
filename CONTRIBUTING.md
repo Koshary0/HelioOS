@@ -38,3 +38,11 @@
   in a dedicated non-RRO location; ask in the pull request if unsure.
 - Runtime resource overlays for HelioOS features are separate packages
   under `vendor/helio/overlay/rro/`, one package per feature.
+
+## SELinux
+
+- Never add a permissive domain and never work around a neverallow.
+- New access goes to the narrowest domain and type that implements the
+  feature; prefer a dedicated domain over widening `system_app`.
+- Every policy change must name the denial or the documented platform
+  behavior it addresses.
